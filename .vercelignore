@@ -1,0 +1,4 @@
+# Keep local env files (incl. the Supabase service-role key in .env.test.local)
+# out of CLI deploy uploads. Production env vars come from the Vercel project.
+.env*
+!.env.example
