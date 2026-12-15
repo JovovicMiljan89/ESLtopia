@@ -263,7 +263,7 @@ export default function EnglishGenerator() {
 
   const addClass = async () => {
     const name = newClassName.trim();
-    if (!name) return;
+    if (!name || !loaded) return;
     const id = "c_" + Date.now();
     const newClass = { id, name, owner_id: currentUser.id, students: [] };
     const { error } = await supabase.from('classes').insert(newClass);
@@ -428,8 +428,12 @@ export default function EnglishGenerator() {
                 value={newClassName}
                 onChange={e => setNewClassName(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter") addClass(); }}
+                // Disabled until the initial classes fetch lands: that fetch
+                // replaces the whole list, so a class added before it resolves
+                // would vanish from the screen (it is still saved).
+                disabled={!loaded}
               />
-              <button className="mini-btn" onClick={addClass} disabled={!newClassName.trim()}>
+              <button className="mini-btn" onClick={addClass} disabled={!loaded || !newClassName.trim()}>
                 + Add class
               </button>
             </div>
